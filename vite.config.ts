@@ -10,13 +10,14 @@ export default defineConfig({
   },
   build: {
     sourcemap: false, // Security: prevent leaking source files or local directories in production
-    chunkSizeWarningLimit: 600,
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom'],
           motion: ['framer-motion'],
           icons: ['lucide-react'],
+          three: ['three'],
         },
       },
     },

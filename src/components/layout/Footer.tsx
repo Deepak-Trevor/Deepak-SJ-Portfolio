@@ -3,11 +3,13 @@ import { personalData } from '../../data/personal';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="px-[5vw] py-8 border-t border-[#242321] flex flex-col sm:flex-row justify-between items-center gap-4 text-[#888] mono text-[11px] select-none">
-      <div className="flex items-center gap-4">
-        <span className="tracking-widest text-[#aaa] font-medium">{personalData.name.toUpperCase()}</span>
-        <span>•</span>
-        <span>AI/ML & SOFTWARE</span>
+    <footer className="px-[6vw] py-8 border-t border-[#242321] flex flex-col sm:flex-row justify-between items-center gap-4 text-[#96918a] text-xs select-none">
+      <div className="flex items-center gap-3">
+        <span className="font-display tracking-wide text-[#f4f0e9] font-medium">
+          {personalData.name}
+        </span>
+        <span className="text-[#4a4742]">/</span>
+        <span>AI/ML &amp; Software</span>
       </div>
       <div className="flex items-center gap-6">
         <a
@@ -17,7 +19,7 @@ export const Footer: React.FC = () => {
           className="hover:text-[#ff4b25] transition-colors"
           aria-label="LinkedIn profile"
         >
-          LINKEDIN
+          LinkedIn
         </a>
         {personalData.github && (
           <a
@@ -27,10 +29,10 @@ export const Footer: React.FC = () => {
             className="hover:text-[#ff4b25] transition-colors"
             aria-label="GitHub profile"
           >
-            GITHUB
+            GitHub
           </a>
         )}
-        <span className="text-[#666]">2026</span>
+        <span className="index-label text-[#6e6a64]">{personalData.year}</span>
       </div>
     </footer>
   );

@@ -1,36 +1,56 @@
-import React from 'react';
+import React, { useLayoutEffect } from 'react';
 import { NoiseOverlay } from './components/common/NoiseOverlay';
-import { CustomCursor } from './components/common/CustomCursor';
+import { SpatialAtmosphere } from './components/scene/SpatialAtmosphere';
 import { Navbar } from './components/layout/Navbar';
+import { ChapterRail } from './components/navigation/ChapterRail';
 import { Footer } from './components/layout/Footer';
 import { HeroSection } from './sections/HeroSection';
-import { MarqueeSection } from './sections/MarqueeSection';
-import { WorkSection } from './sections/WorkSection';
-import { ToolkitSection } from './sections/ToolkitSection';
 import { AboutSection } from './sections/AboutSection';
+import { WorkSection } from './sections/WorkSection';
+import { CredentialsSection } from './sections/CredentialsSection';
 import { ContactSection } from './sections/ContactSection';
 
 export const App: React.FC = () => {
+  useLayoutEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
+    const hash = window.location.hash;
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'auto' });
+        return;
+      }
+    }
+
+    const html = document.documentElement;
+    const prevBehavior = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    html.style.scrollBehavior = prevBehavior;
+  }, []);
+
   return (
     <div className="relative min-h-screen bg-[#050505] text-[#f4f0e9]">
-      {/* Visual Ambiance Overlays */}
+      {/* Restrained Scroll-Linked 3D Background Atmosphere */}
+      <SpatialAtmosphere />
       <NoiseOverlay />
-      <CustomCursor />
 
-      {/* Global Navigation */}
+      {/* Navigation */}
       <Navbar />
+      <ChapterRail />
 
-      {/* Main Content Sections */}
-      <main id="top">
+      {/* Connected 5-Chapter Journey */}
+      <main>
         <HeroSection />
-        <MarqueeSection />
-        <WorkSection />
-        <ToolkitSection />
         <AboutSection />
+        <WorkSection />
+        <CredentialsSection />
         <ContactSection />
       </main>
 
-      {/* Global Footer */}
       <Footer />
     </div>
   );

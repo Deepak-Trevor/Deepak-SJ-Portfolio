@@ -32,7 +32,10 @@ export interface Project {
   stageLabel: string;
   stageNote: string;
   laptopGlow: string;
-  mockScreen: ProjectMockScreen;
+  mockScreen?: ProjectMockScreen;
+  repoUrl?: string;
+  demoUrl?: string;
+  verificationNote?: string;
 }
 
 export interface PersonalInfo {
@@ -54,4 +57,20 @@ export interface ToolkitCard {
   category: string;
   title: string[];
   description: string;
+}
+
+export interface CourseItem {
+  id: string;
+  provider: string;
+  title: string;
+  details: string;
+  credentialUrl?: string;
+}
+
+export interface CodingProfile {
+  id: string;
+  platform: string;
+  handle: string;
+  url?: string;
+  summary: string;
 }

@@ -12,15 +12,17 @@ export default {
         fg: '#f4f0e9',
         muted: '#96918a',
         line: '#242321',
-        orange: {
+        accent: {
           DEFAULT: '#ff4b25',
           glow: '#ff542b',
           dark: '#7b1f0f',
         },
       },
       fontFamily: {
-        sans: ['"Space Grotesk"', 'sans-serif'],
-        serif: ['"Playfair Display"', 'serif'],
+        hero: ['"Syne"', '"Space Grotesk"', 'sans-serif'],
+        display: ['"Space Grotesk"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'serif'],
         mono: ['"DM Mono"', 'monospace'],
       },
     },

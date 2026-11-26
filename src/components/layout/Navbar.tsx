@@ -7,35 +7,35 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { label: 'WORK', href: '#work' },
-  { label: 'ABOUT', href: '#about' },
-  { label: 'CONTACT', href: '#contact' },
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
+  { label: 'Credentials', href: '#credentials' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const toggleMenu = () => setMobileMenuOpen(prev => !prev);
+  const toggleMenu = () => setMobileMenuOpen((prev) => !prev);
   const closeMenu = () => setMobileMenuOpen(false);
 
   return (
     <>
-      <header className="fixed z-50 left-0 right-0 top-0 h-[72px] px-[5vw] flex justify-between items-center mix-blend-difference">
+      <header className="fixed z-50 left-0 right-0 top-0 h-[72px] px-[6vw] flex justify-between items-center bg-[#050505]/70 backdrop-blur-md border-b border-[#242321]/60">
         <a
-          href="#top"
-          className="mono text-white text-[11px] tracking-widest font-semibold hover:text-[#ff4b25] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4b25]"
-          aria-label="Deepak S J - Home"
+          href="#intro"
+          className="font-display text-sm font-medium tracking-[0.04em] text-[#f4f0e9] hover:text-[#ff4b25] transition-colors"
         >
-          DEEPAK S J
+          Portfolio
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-7 mono text-[11px]" aria-label="Main Navigation">
+        <nav className="hidden md:flex items-center gap-8 text-[13px] font-medium" aria-label="Main Navigation">
           {navItems.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className="text-[#f4f0e9] hover:text-[#ff4b25] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#ff4b25]"
+              className="text-[#96918a] hover:text-[#f4f0e9] transition-colors"
             >
               {item.label}
             </a>
@@ -46,28 +46,28 @@ export const Navbar: React.FC = () => {
         <button
           type="button"
           onClick={toggleMenu}
-          className="md:hidden flex items-center justify-center w-10 h-10 text-white rounded-lg hover:text-[#ff4b25] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4b25]"
+          className="md:hidden flex items-center justify-center w-10 h-10 text-[#f4f0e9] rounded-lg hover:text-[#ff4b25] transition-colors"
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileMenuOpen}
         >
-          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </header>
 
       {/* Mobile Drawer Overlay */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-[#050505]/95 backdrop-blur-md md:hidden flex flex-col justify-center items-center px-8 transition-opacity"
+          className="fixed inset-0 z-40 bg-[#050505]/95 backdrop-blur-md md:hidden flex flex-col justify-center items-center px-8"
           aria-modal="true"
           role="dialog"
         >
-          <nav className="flex flex-col items-center gap-8 mono text-lg">
+          <nav className="flex flex-col items-center gap-7 font-display text-2xl">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={closeMenu}
-                className="text-[#f4f0e9] hover:text-[#ff4b25] tracking-widest text-xl transition-colors py-2"
+                className="text-[#f4f0e9] hover:text-[#ff4b25] transition-colors py-1"
               >
                 {item.label}
               </a>

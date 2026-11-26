@@ -1,51 +1,81 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { personalData } from '../data/personal';
+import { ScrollScene } from '../components/showcase/ScrollScene';
+import { HeroWordmark } from '../components/showcase/HeroWordmark';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section className="py-24 md:py-36 px-[5vw]" id="about">
-      <div className="max-w-[1300px] mx-auto grid grid-cols-1 md:grid-cols-[0.85fr_1.15fr] gap-12 md:gap-[8vw] items-center">
-        {/* Portrait Container */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.9 }}
-          className="h-[460px] sm:h-[540px] md:h-[650px] rounded-2xl flex items-end justify-center overflow-hidden border border-[#242321]"
-          style={{
-            background: 'radial-gradient(circle at 50% 30%, #211713 0%, transparent 65%)',
-          }}
-        >
-          <img
-            src={personalData.portraitSrc}
-            alt={personalData.name}
-            className="h-full max-w-full object-contain filter grayscale-[0.1] contrast-[1.05]"
-            loading="lazy"
-          />
-        </motion.div>
+    <ScrollScene id="about" className="py-24 md:py-36 px-[6vw]">
+      <div className="w-full max-w-[1180px] mx-auto">
+        <div className="flex items-center justify-between pb-5 mb-12 md:mb-16 border-b border-[#242321]">
+          <span className="index-label text-[#ff4b25]">02 / 05 — About</span>
+        </div>
 
-        {/* Narrative Copy */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.8 }}
-          className="flex flex-col justify-center"
-        >
-          <div className="mono text-[11px] text-[#ff4b25] tracking-widest font-semibold">
-            04 / ABOUT DEEPAK
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Column: Identity & Primary Bio */}
+          <div className="lg:col-span-7">
+            <p className="font-body text-[15px] md:text-[17px] font-medium text-[#c8c2b8] mb-3">
+              {personalData.role}
+            </p>
+
+            <h2 className="font-hero font-extrabold uppercase text-[clamp(34px,5.6vw,82px)] leading-[0.95] tracking-[-0.03em] text-[#f4f0e9] m-0">
+              <HeroWordmark text={personalData.name.toUpperCase()} />
+            </h2>
+
+            <div className="mt-6 md:mt-8 max-w-[540px]">
+              <div className="w-12 h-[2px] bg-[#ff4b25] mb-5" aria-hidden="true" />
+
+              <p className="text-base md:text-[17px] leading-[1.7] text-[#c8c2b8]">
+                {personalData.bio}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-x-7 gap-y-3 mt-7">
+                <a
+                  href="#work"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#f4f0e9] border-b border-[#ff4b25] pb-1 hover:text-[#ff4b25] transition-colors"
+                >
+                  <span>Selected Work</span>
+                  <ArrowUpRight size={15} className="text-[#ff4b25]" />
+                </a>
+
+                <a
+                  href={`mailto:${personalData.email}`}
+                  className="text-sm font-medium text-[#96918a] hover:text-[#f4f0e9] transition-colors"
+                >
+                  {personalData.email}
+                </a>
+              </div>
+            </div>
           </div>
 
-          <p className="text-[clamp(28px,3.8vw,56px)] leading-[1.02] tracking-[-0.06em] text-[#f4f0e9] my-6 font-medium">
-            {personalData.aboutDetails}
-          </p>
+          {/* Right Column: Engineering Focus & Education Summary */}
+          <div className="lg:col-span-5 lg:pt-3 space-y-8 border-t lg:border-t-0 lg:border-l border-[#242321] pt-8 lg:pl-10">
+            <div>
+              <h3 className="font-display font-medium text-lg text-[#f4f0e9] mb-2">
+                Background &amp; Focus
+              </h3>
+              <p className="text-sm md:text-[15px] text-[#b8b2aa] leading-[1.7]">
+                {personalData.aboutDetails}
+              </p>
+            </div>
 
-          <small className="text-[#888] leading-relaxed text-sm md:text-base font-normal">
-            {personalData.aboutNote}
-          </small>
-        </motion.div>
+            <div className="h-px bg-[#242321]" />
+
+            <div>
+              <h3 className="font-display font-medium text-lg text-[#f4f0e9] mb-2">
+                Education &amp; Experience
+              </h3>
+              <p className="text-sm text-[#96918a] leading-[1.65]">
+                Computer Science undergraduate exploring software architecture, practical web systems, and retrieval-augmented AI applications.
+              </p>
+              <p className="text-xs text-[#7c7770] mt-3 leading-relaxed">
+                {personalData.aboutNote}
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
+    </ScrollScene>
   );
 };
