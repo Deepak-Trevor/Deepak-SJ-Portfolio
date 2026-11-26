@@ -7,8 +7,8 @@ import { ScrollScene } from '../components/showcase/ScrollScene';
 export const CredentialsSection: React.FC = () => {
   return (
     <ScrollScene id="credentials" className="py-24 md:py-36 px-[6vw]">
-      <div className="max-w-[1180px] mx-auto space-y-16">
-        {/* Header & Core Capabilities */}
+      <div className="max-w-[1180px] mx-auto space-y-14 md:space-y-16">
+        {/* Section Header */}
         <div>
           <div className="flex items-center justify-between pb-5 mb-12 border-b border-[#242321]">
             <span className="index-label text-[#ff4b25]">
@@ -16,42 +16,48 @@ export const CredentialsSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="text-center max-w-[640px] mx-auto mb-12">
-            <h2 className="font-display font-semibold text-[clamp(32px,4.4vw,56px)] leading-[1.05] tracking-[-0.025em] text-[#f4f0e9] m-0">
+          <div className="text-center max-w-[660px] mx-auto mb-12">
+            <h2 className="font-display font-semibold text-[clamp(32px,4.4vw,56px)] leading-[1.06] tracking-[-0.025em] text-[#f4f0e9] m-0">
               Skills, Courses &amp; Profiles
             </h2>
             <p className="mt-4 text-base text-[#96918a] leading-[1.65]">
-              Core technical areas, verified NPTEL coursework, and developer profiles.
+              Core engineering focus areas, verified NPTEL coursework, and developer profiles.
             </p>
           </div>
 
-          {/* 3-Column Balanced Capabilities */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-[#242321]">
+          {/* 3-Column Balanced Capability Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {toolkitCards.map((card) => (
-              <div key={card.number} className="pt-2">
-                <div className="text-xs font-medium text-[#ff4b25] mb-2">
-                  {card.category}
+              <div
+                key={card.number}
+                className="rounded-xl border border-[#242321] bg-[#080808]/90 p-6 md:p-7 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="index-label text-[#ff4b25]">{card.category}</span>
+                    <span className="index-label text-[#6e6a64]">{card.number}</span>
+                  </div>
+                  <h3 className="font-display font-semibold text-xl md:text-2xl text-[#f4f0e9] leading-snug">
+                    {card.title[0]} {card.title[1]}
+                  </h3>
+                  <p className="text-sm text-[#96918a] leading-[1.65] mt-3">
+                    {card.description}
+                  </p>
                 </div>
-                <h3 className="font-display font-semibold text-xl md:text-2xl text-[#f4f0e9] leading-snug">
-                  {card.title[0]} {card.title[1]}
-                </h3>
-                <p className="text-sm text-[#96918a] leading-[1.65] mt-2.5">
-                  {card.description}
-                </p>
               </div>
             ))}
           </div>
 
-          {/* Core Technologies Strip */}
-          <div className="mt-10 pt-6 border-t border-[#242321] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <span className="text-xs font-medium text-[#96918a]">
+          {/* Core Technologies Bar */}
+          <div className="mt-6 rounded-xl border border-[#242321] bg-[#080808]/60 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <span className="text-xs font-medium tracking-wide uppercase text-[#96918a] shrink-0">
               Core Technologies
             </span>
             <div className="flex flex-wrap gap-2">
               {toolkitTags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3.5 py-1.5 rounded-md border border-[#242321] bg-[#080808] text-xs font-medium text-[#f4f0e9]"
+                  className="px-3.5 py-1.5 rounded-md border border-[#242321] bg-[#050505] text-xs font-medium text-[#f4f0e9]"
                 >
                   {tag}
                 </span>
@@ -60,26 +66,33 @@ export const CredentialsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Balanced 2-Column Split: NPTEL Courses & Coding Profiles */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-8 border-t border-[#242321]">
+        {/* Symmetrical 2-Column Layout: Courses & Coding Profiles */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-4">
           {/* Courses & Certifications */}
-          <div className="lg:col-span-6">
-            <h3 className="font-display font-semibold text-2xl text-[#f4f0e9] mb-6">
-              Courses &amp; Certifications
-            </h3>
+          <div className="flex flex-col">
+            <div className="flex items-baseline justify-between pb-4 mb-5 border-b border-[#242321]">
+              <h3 className="font-display font-semibold text-2xl text-[#f4f0e9] m-0">
+                Courses &amp; Certifications
+              </h3>
+              <span className="text-xs text-[#96918a]">NPTEL</span>
+            </div>
 
-            <div className="divide-y divide-[#242321] border-y border-[#242321]">
+            <div className="space-y-4 flex-1">
               {coursesData.map((course) => (
-                <div key={course.id} className="py-5 flex items-baseline justify-between gap-4">
-                  <div>
-                    <div className="text-xs font-medium text-[#ff4b25]">
+                <div
+                  key={course.id}
+                  className="rounded-xl border border-[#242321] bg-[#080808]/85 p-5 md:p-6 flex items-center justify-between gap-4"
+                >
+                  <div className="min-w-0">
+                    <div className="index-label text-[#ff4b25] mb-1.5">
                       {course.provider}
                     </div>
-                    <h4 className="font-display font-medium text-lg text-[#f4f0e9] mt-1">
+                    <h4 className="font-display font-medium text-lg text-[#f4f0e9] leading-snug">
                       {course.title}
                     </h4>
                   </div>
-                  <span className="text-sm font-medium text-[#f4f0e9] shrink-0">
+
+                  <span className="px-3 py-1.5 rounded-md border border-[#ff4b25]/35 bg-[#ff4b25]/10 text-xs font-semibold text-[#f4f0e9] shrink-0">
                     {course.details}
                   </span>
                 </div>
@@ -88,20 +101,28 @@ export const CredentialsSection: React.FC = () => {
           </div>
 
           {/* Coding Profiles */}
-          <div className="lg:col-span-6">
-            <h3 className="font-display font-semibold text-2xl text-[#f4f0e9] mb-6">
-              Coding Profiles
-            </h3>
+          <div className="flex flex-col">
+            <div className="flex items-baseline justify-between pb-4 mb-5 border-b border-[#242321]">
+              <h3 className="font-display font-semibold text-2xl text-[#f4f0e9] m-0">
+                Coding Profiles
+              </h3>
+              <span className="text-xs text-[#96918a]">Practice &amp; Code</span>
+            </div>
 
-            <div className="divide-y divide-[#242321] border-y border-[#242321]">
+            <div className="space-y-4 flex-1">
               {codingProfilesData.map((profile) => (
-                <div key={profile.id} className="py-5 flex items-start justify-between gap-4">
-                  <div>
-                    <div className="font-display font-medium text-lg text-[#f4f0e9]">
-                      {profile.platform}
-                    </div>
-                    <div className="text-xs text-[#96918a] mt-0.5">
-                      {profile.handle}
+                <div
+                  key={profile.id}
+                  className="rounded-xl border border-[#242321] bg-[#080808]/85 p-5 md:p-6 flex items-start justify-between gap-4"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-3">
+                      <h4 className="font-display font-medium text-lg text-[#f4f0e9]">
+                        {profile.platform}
+                      </h4>
+                      <span className="text-xs text-[#7c7770]">
+                        {profile.handle}
+                      </span>
                     </div>
                     <p className="text-sm text-[#96918a] mt-2 leading-relaxed">
                       {profile.summary}

@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 interface HeroWordmarkProps {
   text: string;
   className?: string;
+  nowrap?: boolean;
 }
 
 /**
@@ -11,7 +12,11 @@ interface HeroWordmarkProps {
  * Renders crisp selectable HTML characters with a staggered entrance, subtle #FF4B25
  * stroke/light accent, and restrained interactive vector reticle on hover.
  */
-export const HeroWordmark: React.FC<HeroWordmarkProps> = ({ text, className = '' }) => {
+export const HeroWordmark: React.FC<HeroWordmarkProps> = ({
+  text,
+  className = '',
+  nowrap = false,
+}) => {
   const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -131,7 +136,11 @@ export const HeroWordmark: React.FC<HeroWordmarkProps> = ({ text, className = ''
         aria-hidden="true"
       />
 
-      <span className="relative z-10 inline-flex flex-wrap items-baseline">
+      <span
+        className={`relative z-10 inline-flex items-baseline ${
+          nowrap ? 'flex-nowrap whitespace-nowrap' : 'flex-wrap'
+        }`}
+      >
         {chars.map((char, idx) =>
           prefersReducedMotion ? (
             <span key={idx} className="inline-block text-[#f4f0e9]">

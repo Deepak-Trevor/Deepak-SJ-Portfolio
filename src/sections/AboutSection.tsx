@@ -19,8 +19,8 @@ export const AboutSection: React.FC = () => {
               {personalData.role}
             </p>
 
-            <h2 className="font-hero font-extrabold uppercase text-[clamp(34px,5.6vw,82px)] leading-[0.95] tracking-[-0.03em] text-[#f4f0e9] m-0">
-              <HeroWordmark text={personalData.name.toUpperCase()} />
+            <h2 className="font-hero font-extrabold uppercase text-[clamp(26px,3.9vw,54px)] leading-[1.02] tracking-[-0.025em] text-[#f4f0e9] m-0">
+              <HeroWordmark text={personalData.name.toUpperCase()} nowrap />
             </h2>
 
             <div className="mt-6 md:mt-8 max-w-[540px]">
