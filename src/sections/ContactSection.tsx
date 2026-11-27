@@ -7,7 +7,22 @@ import { ScrollScene } from '../components/showcase/ScrollScene';
 export const ContactSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
 
-  const handleReturnToHero = () => {
+  const handleReturnToHero = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    const introEl = document.getElementById('intro');
+    if (introEl) {
+      introEl.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      return;
+    }
+
     window.scrollTo({
       top: 0,
       left: 0,
@@ -66,16 +81,21 @@ export const ContactSection: React.FC = () => {
             )}
           </div>
 
-          {/* Controlled transition back to the opening hero scene */}
+          {/* Controlled transition back to the opening hero scene (01 / 05) */}
           <div className="mt-12 pt-6 border-t border-[#242321]/70 flex justify-center">
-            <button
-              type="button"
+            <a
+              href="#intro"
               onClick={handleReturnToHero}
-              className="inline-flex items-center gap-2 text-xs font-medium text-[#96918a] hover:text-[#f4f0e9] transition-colors"
+              aria-label="Return to opening Hero scene (01 / 05)"
+              className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-[#242321] bg-[#080808]/80 text-xs font-medium text-[#c8c2b8] hover:border-[#ff4b25]/60 hover:text-[#f4f0e9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4b25]"
             >
-              <ArrowUp size={14} className="text-[#ff4b25]" />
+              <span className="index-label text-[#ff4b25]">01</span>
               <span>Return to opening scene</span>
-            </button>
+              <ArrowUp
+                size={14}
+                className="text-[#ff4b25] transition-transform duration-300 group-hover:-translate-y-0.5"
+              />
+            </a>
           </div>
         </div>
       </div>
