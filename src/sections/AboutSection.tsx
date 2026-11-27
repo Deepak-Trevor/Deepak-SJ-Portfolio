@@ -6,13 +6,13 @@ import { HeroWordmark } from '../components/showcase/HeroWordmark';
 
 export const AboutSection: React.FC = () => {
   return (
-    <ScrollScene id="about" className="py-24 md:py-36 px-[6vw]">
+    <ScrollScene id="about" className="py-16 sm:py-20 md:py-24 px-[6vw]">
       <div className="w-full max-w-[1180px] mx-auto">
-        <div className="flex items-center justify-between pb-5 mb-12 md:mb-16 border-b border-[#242321]">
+        <div className="flex items-center justify-between pb-4 mb-8 md:mb-10 border-b border-[#242321]">
           <span className="index-label text-[#ff4b25]">02 / 05 — About</span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Identity & Primary Bio */}
           <div className="lg:col-span-7">
             <p className="font-body text-[15px] md:text-[17px] font-medium text-[#c8c2b8] mb-3">
@@ -50,7 +50,7 @@ export const AboutSection: React.FC = () => {
           </div>
 
           {/* Right Column: Engineering Focus & Education Summary */}
-          <div className="lg:col-span-5 lg:pt-3 space-y-8 border-t lg:border-t-0 lg:border-l border-[#242321] pt-8 lg:pl-10">
+          <div className="lg:col-span-5 space-y-6 border-t lg:border-t-0 lg:border-l border-[#242321] pt-7 lg:pt-0 lg:pl-10">
             <div>
               <h3 className="font-display font-medium text-lg text-[#f4f0e9] mb-2">
                 Background &amp; Focus

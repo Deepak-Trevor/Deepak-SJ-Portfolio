@@ -26,7 +26,7 @@ const FeaturedProjectRow: React.FC<FeaturedProjectRowProps> = ({ project, onSele
   return (
     <div
       ref={rowRef}
-      className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-12 md:py-20 border-b border-[#242321]/70 last:border-b-0"
+      className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center py-10 md:py-14 border-b border-[#242321]/70 last:border-b-0"
     >
       <motion.div
         style={prefersReducedMotion ? undefined : { y: copyY }}
@@ -96,16 +96,16 @@ export const WorkSection: React.FC = () => {
 
   return (
     <>
-      <ScrollScene id="work" className="py-24 md:py-36 px-[6vw]">
+      <ScrollScene id="work" className="py-16 sm:py-20 md:py-24 px-[6vw]">
         <div className="max-w-[1180px] mx-auto">
-          <div className="flex items-center justify-between pb-5 mb-10 border-b border-[#242321]">
+          <div className="flex items-center justify-between pb-4 mb-8 md:mb-10 border-b border-[#242321]">
             <span className="index-label text-[#ff4b25]">03 / 05 — Selected Work</span>
             <span className="text-xs text-[#96918a]">
               {totalCount} Projects
             </span>
           </div>
 
-          <div className="max-w-[680px] mb-10">
+          <div className="max-w-[680px] mb-4 md:mb-6">
             <h2 className="font-display font-semibold text-[clamp(34px,4.6vw,60px)] leading-[1.04] tracking-[-0.025em] text-[#f4f0e9] m-0">
               Software &amp; AI Projects
             </h2>
@@ -126,8 +126,8 @@ export const WorkSection: React.FC = () => {
           </div>
 
           {/* Unified Complete Project Grid (All Remaining Verified Projects) */}
-          <div className="mt-16 pt-14 border-t border-[#242321]">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-8">
+          <div className="mt-10 pt-10 md:mt-12 md:pt-12 border-t border-[#242321]">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-7">
               <h3 className="font-display font-semibold text-2xl md:text-3xl text-[#f4f0e9] tracking-[-0.02em]">
                 Additional Software &amp; ML Builds
               </h3>
@@ -136,7 +136,7 @@ export const WorkSection: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
               {archiveProjectsData.map((project) => (
                 <button
                   key={project.id}
@@ -146,7 +146,7 @@ export const WorkSection: React.FC = () => {
                 >
                   {/* Subtle Architectural Top Band */}
                   <div
-                    className="w-full px-6 md:px-7 py-4 border-b border-[#242321]/80 flex items-center justify-between"
+                    className="w-full px-5 md:px-6 py-3.5 border-b border-[#242321]/80 flex items-center justify-between"
                     style={{
                       background:
                         'linear-gradient(135deg, rgba(255, 75, 37, 0.08) 0%, rgba(14, 12, 11, 0.9) 55%, rgba(8, 8, 8, 1) 100%)',
@@ -165,18 +165,18 @@ export const WorkSection: React.FC = () => {
                   </div>
 
                   {/* Card Body */}
-                  <div className="p-6 md:p-7 flex-1 flex flex-col justify-between">
+                  <div className="p-5 md:p-6 flex-1 flex flex-col justify-between">
                     <div>
                       <h4 className="font-display font-semibold text-xl md:text-2xl text-[#f4f0e9] tracking-[-0.02em] group-hover:text-white transition-colors">
                         {project.title}
                       </h4>
 
-                      <p className="mt-3 text-sm md:text-[15px] text-[#96918a] leading-[1.65]">
+                      <p className="mt-2.5 text-sm md:text-[15px] text-[#96918a] leading-[1.65]">
                         {project.description}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 mt-6 pt-4 border-t border-[#242321]/60">
+                    <div className="flex flex-wrap gap-1.5 mt-5 pt-3.5 border-t border-[#242321]/60">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}

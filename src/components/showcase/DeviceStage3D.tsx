@@ -114,7 +114,7 @@ export const DeviceStage3D: React.FC<DeviceStage3DProps> = ({
         type="button"
         onClick={() => onSelect?.(project, triggerRef.current)}
         aria-label={`Open details for ${project.title}`}
-        className="group relative w-full h-[380px] sm:h-[470px] md:h-[560px] grid place-items-center overflow-hidden [perspective:1600px] select-none text-left rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4b25] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505] cursor-pointer"
+        className="group relative w-full h-[340px] sm:h-[430px] md:h-[500px] grid place-items-center overflow-hidden [perspective:1600px] select-none text-left rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4b25] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505] cursor-pointer"
       >
         {/* Subtle atmospheric horizon glow behind monitor */}
         <div

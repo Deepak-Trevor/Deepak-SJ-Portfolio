@@ -16,22 +16,22 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <ScrollScene id="contact" className="py-28 md:py-40 px-[6vw]">
+    <ScrollScene id="contact" className="py-16 sm:py-20 md:py-24 px-[6vw]">
       <div className="max-w-[1180px] mx-auto">
-        <div className="flex items-center justify-between pb-5 mb-16 border-b border-[#242321]">
+        <div className="flex items-center justify-between pb-4 mb-10 md:mb-12 border-b border-[#242321]">
           <span className="index-label text-[#ff4b25]">05 / 05 — Contact</span>
         </div>
 
         <div className="max-w-[780px] mx-auto text-center">
-          <h2 className="font-display font-semibold text-[clamp(38px,6vw,80px)] leading-[1.02] tracking-[-0.03em] text-[#f4f0e9] m-0">
+          <h2 className="font-display font-semibold text-[clamp(36px,5.5vw,74px)] leading-[1.04] tracking-[-0.03em] text-[#f4f0e9] m-0">
             Let’s build something thoughtful
           </h2>
 
-          <p className="mt-6 text-base md:text-lg text-[#b8b2aa] leading-relaxed max-w-[540px] mx-auto">
+          <p className="mt-5 text-base md:text-lg text-[#b8b2aa] leading-relaxed max-w-[540px] mx-auto">
             Open to AI/ML internships, software engineering roles, and collaborative technical projects.
           </p>
 
-          <div className="mt-10 flex flex-wrap justify-center items-center gap-4">
+          <div className="mt-8 flex flex-wrap justify-center items-center gap-3.5 sm:gap-4">
             <a
               href={`mailto:${personalData.email}`}
               className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#ff4b25] text-white text-sm font-medium hover:bg-[#ff542b] transition-colors"
@@ -67,7 +67,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Controlled transition back to the opening hero scene */}
-          <div className="mt-16 pt-8 border-t border-[#242321]/70 flex justify-center">
+          <div className="mt-12 pt-6 border-t border-[#242321]/70 flex justify-center">
             <button
               type="button"
               onClick={handleReturnToHero}

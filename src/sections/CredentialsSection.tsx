@@ -6,31 +6,31 @@ import { ScrollScene } from '../components/showcase/ScrollScene';
 
 export const CredentialsSection: React.FC = () => {
   return (
-    <ScrollScene id="credentials" className="py-24 md:py-36 px-[6vw]">
-      <div className="max-w-[1180px] mx-auto space-y-14 md:space-y-16">
+    <ScrollScene id="credentials" className="py-16 sm:py-20 md:py-24 px-[6vw]">
+      <div className="max-w-[1180px] mx-auto space-y-10 md:space-y-12">
         {/* Section Header */}
         <div>
-          <div className="flex items-center justify-between pb-5 mb-12 border-b border-[#242321]">
+          <div className="flex items-center justify-between pb-4 mb-8 md:mb-10 border-b border-[#242321]">
             <span className="index-label text-[#ff4b25]">
               04 / 05 — Capabilities &amp; Credentials
             </span>
           </div>
 
-          <div className="text-center max-w-[660px] mx-auto mb-12">
+          <div className="text-center max-w-[660px] mx-auto mb-8 md:mb-10">
             <h2 className="font-display font-semibold text-[clamp(32px,4.4vw,56px)] leading-[1.06] tracking-[-0.025em] text-[#f4f0e9] m-0">
               Skills, Courses &amp; Profiles
             </h2>
-            <p className="mt-4 text-base text-[#96918a] leading-[1.65]">
+            <p className="mt-3 text-base text-[#96918a] leading-[1.65]">
               Core engineering focus areas, verified NPTEL coursework, and developer profiles.
             </p>
           </div>
 
           {/* 3-Column Balanced Capability Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
             {toolkitCards.map((card) => (
               <div
                 key={card.number}
-                className="rounded-xl border border-[#242321] bg-[#080808]/90 p-6 md:p-7 flex flex-col justify-between"
+                className="rounded-xl border border-[#242321] bg-[#080808]/90 p-5 md:p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
