@@ -3,12 +3,14 @@ import { NoiseOverlay } from './components/common/NoiseOverlay';
 import { SpatialAtmosphere } from './components/scene/SpatialAtmosphere';
 import { Navbar } from './components/layout/Navbar';
 import { ChapterRail } from './components/navigation/ChapterRail';
+import { AmbientAudioPlayer } from './components/audio/AmbientAudioPlayer';
 import { Footer } from './components/layout/Footer';
 import { HeroSection } from './sections/HeroSection';
 import { AboutSection } from './sections/AboutSection';
 import { WorkSection } from './sections/WorkSection';
 import { CredentialsSection } from './sections/CredentialsSection';
 import { ContactSection } from './sections/ContactSection';
+import { ReturnPortalSection } from './sections/ReturnPortalSection';
 
 export const App: React.FC = () => {
   useLayoutEffect(() => {
@@ -38,9 +40,10 @@ export const App: React.FC = () => {
       <SpatialAtmosphere />
       <NoiseOverlay />
 
-      {/* Navigation */}
+      {/* Navigation & Audio */}
       <Navbar />
       <ChapterRail />
+      <AmbientAudioPlayer />
 
       {/* Connected 5-Chapter Journey */}
       <main>
@@ -52,6 +55,7 @@ export const App: React.FC = () => {
       </main>
 
       <Footer />
+      <ReturnPortalSection />
     </div>
   );
 };

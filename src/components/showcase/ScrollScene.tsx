@@ -1,42 +1,59 @@
 import React, { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useSceneScroll } from '../../hooks/useSceneScroll';
 
 interface ScrollSceneProps {
   id: string;
   children: React.ReactNode;
   className?: string;
+  tall?: boolean;
 }
 
 /**
- * Scroll-linked section wrapper with smooth, reversible entrance and exit transitions.
- * Eliminates abrupt section boundaries while keeping content readable and accessible.
+ * Scroll-linked section wrapper with scrubbed, reversible depth & hairline transitions.
+ * Stable when paused mid-scroll and respects prefers-reduced-motion.
  */
-export const ScrollScene: React.FC<ScrollSceneProps> = ({ id, children, className = '' }) => {
+export const ScrollScene: React.FC<ScrollSceneProps> = ({
+  id,
+  children,
+  className = '',
+  tall = false,
+}) => {
   const ref = useRef<HTMLElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
-    mass: 0.45,
-  });
-
-  const opacity = useTransform(smoothProgress, [0, 0.14, 0.86, 1], [0.18, 1, 1, 0.22]);
-  const y = useTransform(smoothProgress, [0, 0.16, 0.84, 1], [36, 0, 0, -28]);
+  const {
+    prefersReducedMotion,
+    opacity,
+    y,
+    scale,
+    hairlineScaleX,
+    hairlineOpacity,
+  } = useSceneScroll(ref, { tall });
 
   return (
     <section id={id} ref={ref} className={`relative z-10 ${className}`}>
-      <div
-        className="pointer-events-none mx-auto max-w-[1240px] h-px bg-gradient-to-r from-transparent via-[#242321] to-transparent"
+      <motion.div
+        style={
+          prefersReducedMotion
+            ? undefined
+            : {
+                scaleX: hairlineScaleX,
+                opacity: hairlineOpacity,
+              }
+        }
+        className="pointer-events-none mx-auto max-w-[1180px] h-px bg-gradient-to-r from-transparent via-[#2d2926] to-transparent origin-center will-change-transform"
         aria-hidden="true"
       />
       <motion.div
-        style={prefersReducedMotion ? undefined : { opacity, y }}
+        style={
+          prefersReducedMotion
+            ? undefined
+            : {
+                opacity,
+                y,
+                scale,
+                transformOrigin: '50% 25%',
+              }
+        }
         className="will-change-transform"
       >
         {children}
