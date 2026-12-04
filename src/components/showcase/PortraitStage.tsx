@@ -9,7 +9,7 @@ interface PortraitStageProps {
 }
 
 /**
- * Art-directed profile silhouette using `/assets/hero-rimlight.png.png`.
+ * Art-directed profile silhouette using `/assets/hero-rimlight.webp`.
  * Uses nested horizontal + vertical linear masks so all four edges reach 0% alpha
  * strictly inside the image bounds—eliminating any straight rectangular edge—while
  * keeping the profile silhouette and #FF4B25-harmonized rim light strong.
@@ -70,7 +70,7 @@ export const PortraitStage: React.FC<PortraitStageProps> = ({
         >
           {/* Vertical mask on image: keeps shoulder solid so K edge hides cleanly behind it */}
           <img
-            src="/assets/hero-rimlight.png.png"
+            src="/assets/hero-rimlight.webp"
             alt={`${personalData.name} profile silhouette`}
             className="
               relative w-full h-auto max-h-full object-contain object-bottom

@@ -21,48 +21,49 @@ const FeaturedProjectRow: React.FC<FeaturedProjectRowProps> = ({ project, onSele
     offset: ['start end', 'end start'],
   });
 
-  const copyY = useTransform(scrollYProgress, [0, 0.45, 1], [24, 0, -18]);
+  const copyY = useTransform(scrollYProgress, [0, 0.45, 1], [28, 0, -20]);
 
   return (
     <div
       ref={rowRef}
-      className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center py-10 md:py-14 border-b border-[#242321]/70 last:border-b-0"
+      className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center py-14 sm:py-16 md:py-24 border-b border-[#242321]/70 last:border-b-0"
     >
       <motion.div
         style={prefersReducedMotion ? undefined : { y: copyY }}
         className="lg:col-span-5 will-change-transform"
       >
-        <div className="index-label text-[#ff4b25] mb-3">
-          {project.number} — {project.category}
+        {/* 1. Title first with restrained index */}
+        <div className="flex items-baseline gap-3 mb-2.5">
+          <span className="index-label text-[#ff4b25]">{project.number}</span>
+          <span className="text-xs tracking-[0.08em] uppercase text-[#7c7770]">
+            {project.category}
+          </span>
         </div>
 
-        <h3 className="font-display font-semibold text-[clamp(28px,3.4vw,44px)] leading-[1.08] tracking-[-0.02em] text-[#f4f0e9] m-0">
+        <h3 className="font-display font-semibold text-[clamp(30px,3.8vw,48px)] leading-[1.06] tracking-[-0.025em] text-[#f4f0e9] m-0">
           {project.title}
         </h3>
 
-        <p className="mt-4 text-[#b8b2aa] text-base md:text-[17px] leading-[1.68] max-w-[490px]">
+        {/* 2. Description second */}
+        <p className="mt-4 text-[#c8c2b8] text-base md:text-[17px] leading-[1.7] max-w-[490px]">
           {project.description}
         </p>
 
-        <div className="flex flex-wrap gap-2 mt-6">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="px-3 py-1 rounded-md border border-[#242321] bg-[#0a0909] text-xs font-medium text-[#c8c2b8]"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+        {/* 3. Metadata & subtle inspect action last */}
+        <div className="mt-6 pt-5 border-t border-[#242321]/70 flex flex-wrap items-center justify-between gap-4 max-w-[490px]">
+          <div className="text-xs text-[#96918a] tracking-wide">
+            {project.tags.join(' · ')}
+          </div>
 
-        <button
-          type="button"
-          onClick={(e) => onSelect(project, e.currentTarget)}
-          className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-[#f4f0e9] border-b border-[#ff4b25] pb-1 hover:text-[#ff4b25] transition-colors"
-        >
-          <span>Inspect Details</span>
-          <ArrowUpRight size={15} className="text-[#ff4b25]" />
-        </button>
+          <button
+            type="button"
+            onClick={(e) => onSelect(project, e.currentTarget)}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#f4f0e9] hover:text-[#ff4b25] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4b25] rounded-sm"
+          >
+            <span>View case</span>
+            <ArrowUpRight size={15} className="text-[#ff4b25]" />
+          </button>
+        </div>
       </motion.div>
 
       <div className="lg:col-span-7">
@@ -96,7 +97,7 @@ export const WorkSection: React.FC = () => {
 
   return (
     <>
-      <ScrollScene id="work" className="py-16 sm:py-20 md:py-24 px-[6vw]">
+      <ScrollScene id="work" tall className="py-16 sm:py-20 md:py-24 px-[6vw]">
         <div className="max-w-[1180px] mx-auto">
           <div className="flex items-center justify-between pb-4 mb-8 md:mb-10 border-b border-[#242321]">
             <span className="index-label text-[#ff4b25]">03 / 05 — Selected Work</span>
@@ -105,16 +106,16 @@ export const WorkSection: React.FC = () => {
             </span>
           </div>
 
-          <div className="max-w-[680px] mb-4 md:mb-6">
+          <div className="max-w-[660px] mb-6 md:mb-10">
             <h2 className="font-display font-semibold text-[clamp(34px,4.6vw,60px)] leading-[1.04] tracking-[-0.025em] text-[#f4f0e9] m-0">
               Software &amp; AI Projects
             </h2>
             <p className="mt-4 text-base text-[#96918a] leading-[1.65]">
-              Interactive interface showcases for flagship builds, followed by the full project collection. Select any project to view its verified details.
+              Flagship interactive showcases followed by additional software, computer vision, and machine-learning builds. Select any project to inspect its verified details.
             </p>
           </div>
 
-          {/* Flagship Computer-Style Showcases */}
+          {/* 3 Flagship Computer-Style Showcases */}
           <div>
             {projectsData.map((project) => (
               <FeaturedProjectRow
@@ -125,67 +126,52 @@ export const WorkSection: React.FC = () => {
             ))}
           </div>
 
-          {/* Unified Complete Project Grid (All Remaining Verified Projects) */}
-          <div className="mt-10 pt-10 md:mt-12 md:pt-12 border-t border-[#242321]">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-7">
+          {/* 10 Additional Projects — Compact Editorial Portfolio Index */}
+          <div className="mt-16 pt-14 md:mt-20 md:pt-16 border-t border-[#242321]">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-8 md:mb-10">
               <h3 className="font-display font-semibold text-2xl md:text-3xl text-[#f4f0e9] tracking-[-0.02em]">
                 Additional Software &amp; ML Builds
               </h3>
-              <span className="text-xs text-[#96918a]">
-                Click any project to inspect
+              <span className="text-xs text-[#7c7770]">
+                {archiveProjectsData.length} Projects · Select to inspect
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-1">
               {archiveProjectsData.map((project) => (
                 <button
                   key={project.id}
                   type="button"
                   onClick={(e) => handleOpenProject(project, e.currentTarget)}
-                  className="group relative text-left rounded-2xl border border-[#242321] bg-[#080808]/95 overflow-hidden hover:border-[#ff4b25]/55 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4b25]"
+                  className="group text-left py-6 px-3 -mx-3 rounded-lg border-t border-[#242321]/75 hover:bg-[#0c0b0a]/75 transition-colors flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4b25]"
                 >
-                  {/* Subtle Architectural Top Band */}
-                  <div
-                    className="w-full px-5 md:px-6 py-3.5 border-b border-[#242321]/80 flex items-center justify-between"
-                    style={{
-                      background:
-                        'linear-gradient(135deg, rgba(255, 75, 37, 0.08) 0%, rgba(14, 12, 11, 0.9) 55%, rgba(8, 8, 8, 1) 100%)',
-                    }}
-                  >
-                    <span className="index-label text-[#ff4b25]">
-                      {project.number} / {project.category}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#96918a] group-hover:text-[#f4f0e9] transition-colors">
-                      <span>Inspect</span>
+                  <div>
+                    {/* 1. Title first with quiet arrow */}
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-baseline gap-3">
+                        <span className="index-label text-[#7c7770] group-hover:text-[#ff4b25] transition-colors shrink-0">
+                          {project.number}
+                        </span>
+                        <h4 className="font-display font-medium text-lg sm:text-xl text-[#f4f0e9] tracking-[-0.015em] group-hover:text-white transition-colors">
+                          {project.title}
+                        </h4>
+                      </div>
                       <ArrowUpRight
-                        size={14}
-                        className="text-[#ff4b25] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        size={16}
+                        className="text-[#5e5a54] group-hover:text-[#ff4b25] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 mt-1"
+                        aria-hidden="true"
                       />
-                    </span>
+                    </div>
+
+                    {/* 2. Description second */}
+                    <p className="mt-2.5 pl-7 text-sm text-[#96918a] leading-[1.65]">
+                      {project.description}
+                    </p>
                   </div>
 
-                  {/* Card Body */}
-                  <div className="p-5 md:p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h4 className="font-display font-semibold text-xl md:text-2xl text-[#f4f0e9] tracking-[-0.02em] group-hover:text-white transition-colors">
-                        {project.title}
-                      </h4>
-
-                      <p className="mt-2.5 text-sm md:text-[15px] text-[#96918a] leading-[1.65]">
-                        {project.description}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5 mt-5 pt-3.5 border-t border-[#242321]/60">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2.5 py-1 rounded border border-[#242321] bg-[#050505] text-[11px] font-medium text-[#c8c2b8]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                  {/* 3. Restrained inline metadata last */}
+                  <div className="mt-4 pl-7 text-[11px] tracking-[0.04em] text-[#6e6a64] group-hover:text-[#96918a] transition-colors">
+                    {project.category} · {project.tags.join(' · ')}
                   </div>
                 </button>
               ))}

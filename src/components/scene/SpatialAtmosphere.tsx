@@ -1,23 +1,15 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { useScroll } from 'framer-motion';
+import { createAIUniverse } from '../../scene/createAIUniverse';
+import { clamp01, computeScrollTimeline, smoothstep } from '../../scene/scrollTimeline';
 
 /**
- * Restrained Three.js background atmosphere synchronized to scroll progress.
- * Renders a subtle obsidian architectural terrain, horizon rings, and sparse depth motes
- * behind selectable HTML content. Falls back cleanly if WebGL is unavailable.
+ * Unified, single-source-of-truth 3D AI & Data Science Universe.
+ * Driven by `computeScrollTimeline()` so camera, signature crossing,
+ * and chapter environments never fight or duplicate.
  */
 export const SpatialAtmosphere: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
-  const scrollProgressRef = useRef(0);
-  const { scrollYProgress } = useScroll();
-
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.on('change', (latest) => {
-      scrollProgressRef.current = latest;
-    });
-    return () => unsubscribe();
-  }, [scrollYProgress]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -25,11 +17,12 @@ export const SpatialAtmosphere: React.FC = () => {
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    const isMobile = window.innerWidth < 768;
 
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: !isMobile,
         alpha: true,
         powerPreference: 'high-performance',
       });
@@ -37,100 +30,77 @@ export const SpatialAtmosphere: React.FC = () => {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x050505, 1);
+    renderer.domElement.style.opacity = '0';
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x050505, 0.042);
+    const fog = new THREE.FogExp2(0x050505, 0.022);
+    scene.fog = fog;
 
     const camera = new THREE.PerspectiveCamera(
-      48,
+      44,
       window.innerWidth / window.innerHeight,
       0.1,
-      120
+      200
     );
-    camera.position.set(0, 2.2, 8);
+    camera.position.set(0, 14, 62);
 
-    // 1. Subtle Topographic Obsidian Field
-    const planeGeo = new THREE.PlaneGeometry(54, 96, 48, 68);
-    planeGeo.rotateX(-Math.PI / 2);
-    const posAttr = planeGeo.attributes.position;
-    for (let i = 0; i < posAttr.count; i++) {
-      const x = posAttr.getX(i);
-      const z = posAttr.getZ(i);
-      const elevation =
-        Math.sin(x * 0.22) * Math.cos(z * 0.16) * 0.75 +
-        Math.sin((x + z) * 0.11) * 0.4;
-      posAttr.setY(i, elevation - 2.4);
-    }
-    planeGeo.computeVertexNormals();
-
-    const terrainMat = new THREE.MeshBasicMaterial({
-      color: 0x1a1816,
-      wireframe: true,
+    // 1. Opening 3D Signature Portal (z=38 & echo z=35.5)
+    const sigGeo = new THREE.PlaneGeometry(11.5, 5.2);
+    const sigMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
       transparent: true,
-      opacity: 0.32,
+      opacity: 0.96,
+      depthWrite: false,
+      side: THREE.DoubleSide,
     });
-    const terrain = new THREE.Mesh(planeGeo, terrainMat);
-    terrain.position.z = -24;
-    scene.add(terrain);
+    const sigMesh = new THREE.Mesh(sigGeo, sigMat);
+    sigMesh.position.set(0, 14, 38);
+    scene.add(sigMesh);
 
-    // 2. Architectural Horizon Rings spaced along the scroll corridor
-    const ringConfigs = [
-      { z: -8, radius: 7.5, color: 0x2c2623, opacity: 0.45 },
-      { z: -22, radius: 9.2, color: 0xff4b25, opacity: 0.16 },
-      { z: -38, radius: 11.0, color: 0x2c2623, opacity: 0.35 },
-      { z: -54, radius: 8.5, color: 0xff4b25, opacity: 0.14 },
-    ];
-
-    const rings: THREE.LineLoop[] = [];
-    const ringDisposables: Array<THREE.BufferGeometry | THREE.Material> = [];
-
-    ringConfigs.forEach((cfg) => {
-      const segments = 96;
-      const pts: THREE.Vector3[] = [];
-      for (let i = 0; i < segments; i++) {
-        const theta = (i / segments) * Math.PI * 2;
-        pts.push(new THREE.Vector3(Math.cos(theta) * cfg.radius, Math.sin(theta) * cfg.radius * 0.52, 0));
-      }
-      const geo = new THREE.BufferGeometry().setFromPoints(pts);
-      const mat = new THREE.LineBasicMaterial({
-        color: cfg.color,
-        transparent: true,
-        opacity: cfg.opacity,
-      });
-      const loop = new THREE.LineLoop(geo, mat);
-      loop.position.set(0, 0.4, cfg.z);
-      scene.add(loop);
-      rings.push(loop);
-      ringDisposables.push(geo, mat);
-    });
-
-    // 3. Restrained Sparse Depth Motes (90 subtle points)
-    const moteCount = 90;
-    const motePositions = new Float32Array(moteCount * 3);
-    for (let i = 0; i < moteCount; i++) {
-      motePositions[i * 3] = (Math.random() - 0.5) * 28;
-      motePositions[i * 3 + 1] = Math.random() * 10 - 2;
-      motePositions[i * 3 + 2] = 6 - Math.random() * 68;
-    }
-    const moteGeo = new THREE.BufferGeometry();
-    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePositions, 3));
-    const moteMat = new THREE.PointsMaterial({
-      color: 0xf4f0e9,
-      size: 0.055,
+    const echoMat = new THREE.MeshBasicMaterial({
+      color: 0xff4b25,
       transparent: true,
       opacity: 0.24,
       depthWrite: false,
+      side: THREE.DoubleSide,
     });
-    const motes = new THREE.Points(moteGeo, moteMat);
-    scene.add(motes);
+    const echoMesh = new THREE.Mesh(sigGeo, echoMat);
+    echoMesh.position.set(0, 13.7, 35.5);
+    scene.add(echoMesh);
+
+    const texLoader = new THREE.TextureLoader();
+    let texAspectScale = 1;
+    const applyResponsiveSignatureScale = () => {
+      const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      const mobileFit = aspect < 0.85 ? Math.max(0.54, aspect / 0.85) : 1;
+      sigMesh.scale.set(texAspectScale * mobileFit, mobileFit, 1);
+      echoMesh.scale.set(texAspectScale * 1.06 * mobileFit, 1.06 * mobileFit, 1);
+    };
+
+    const sigTexture = texLoader.load('/assets/deepak-mark.png', (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const aspect = tex.image ? tex.image.width / Math.max(1, tex.image.height) : 2.22;
+      texAspectScale = aspect / 2.21;
+      applyResponsiveSignatureScale();
+    });
+    sigMat.map = sigTexture;
+    echoMat.map = sigTexture;
+    applyResponsiveSignatureScale();
+
+    // 2. AI & Data Science Universe
+    const universe = createAIUniverse(scene, isMobile);
 
     let pointerX = 0;
     let pointerY = 0;
-    let currentScroll = scrollProgressRef.current;
+    let currentIntro = prefersReducedMotion ? 1 : 0;
+    let currentCorridor = 0;
+    let currentAbout = 0;
+    let currentWork = 0;
+    let currentCreds = 0;
     let rafId: number | null = null;
 
     const handlePointerMove = (e: PointerEvent) => {
@@ -146,37 +116,92 @@ export const SpatialAtmosphere: React.FC = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      applyResponsiveSignatureScale();
     };
     window.addEventListener('resize', handleResize);
 
-    const renderFrame = (time: number) => {
-      const targetScroll = scrollProgressRef.current;
-      currentScroll += (targetScroll - currentScroll) * 0.08;
+    const renderFrame = () => {
+      if (prefersReducedMotion) {
+        renderer.domElement.style.opacity = '0';
+        return;
+      }
 
-      // Smoothly travel along the spatial Z-corridor as the visitor scrolls
-      const targetZ = 8 - currentScroll * 46;
-      const targetY = 2.2 + Math.sin(currentScroll * Math.PI) * 0.9;
-      const targetX = (isTouch || prefersReducedMotion ? 0 : pointerX * 0.55);
+      const tl = computeScrollTimeline(false);
 
-      camera.position.x += (targetX - camera.position.x) * 0.06;
-      camera.position.y += (targetY - (isTouch || prefersReducedMotion ? 0 : pointerY * 0.3) - camera.position.y) * 0.06;
-      camera.position.z = targetZ;
+      // Smooth interpolation toward single-source-of-truth targets
+      currentIntro += (tl.intro - currentIntro) * 0.14;
+      currentCorridor += (tl.corridor - currentCorridor) * 0.14;
+      currentAbout += (tl.about - currentAbout) * 0.14;
+      currentWork += (tl.work - currentWork) * 0.14;
+      currentCreds += (tl.credentials - currentCreds) * 0.14;
 
-      camera.lookAt(0, 0.8, targetZ - 14);
+      // Hero stays clean (0.00 -> 0.16), then WebGL fades in smoothly (0.16 -> 0.34)
+      const canvasReveal = smoothstep(0.16, 0.34, currentIntro);
+      renderer.domElement.style.opacity = String(canvasReveal);
 
-      rings.forEach((ring, idx) => {
-        ring.rotation.z = (currentScroll * 0.35 + time * 0.00003) * (idx % 2 === 0 ? 1 : -1);
+      // Continuous 2-part camera Z/Y path (zero overlapping chapter sums!):
+      //  1. Intro (0.34 -> 0.72): Signature approach & physical crossing (z: 62 -> 32)
+      //     Intro (0.72 -> 1.00): Descent into AI Universe (z: 32 -> 6, y: 14 -> 2.4)
+      //  2. Corridor (0 -> 1): Linear travel through About -> Work -> Credentials -> Contact (z: 6 -> -104)
+      const pCross = clamp01((currentIntro - 0.34) / 0.38);
+      const pDescend = smoothstep(0.72, 1.0, currentIntro);
+
+      const baseZ = 62 - pCross * 30 - pDescend * 26 - currentCorridor * 110;
+      const baseY =
+        14 -
+        pDescend * 11.6 +
+        Math.sin(currentCorridor * Math.PI * 2) * 0.6;
+
+      const bankX =
+        Math.sin(currentAbout * Math.PI) * -1.4 +
+        Math.sin(currentWork * Math.PI * 2) * 0.8;
+
+      const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      const baseFov = aspect < 0.85 ? 52 : 44;
+      const targetFov = baseFov + pCross * 6 - pDescend * 4;
+      if (Math.abs(camera.fov - targetFov) > 0.05) {
+        camera.fov += (targetFov - camera.fov) * 0.12;
+        camera.updateProjectionMatrix();
+      }
+
+      const offsetX = isTouch ? 0 : pointerX * 0.55;
+      const offsetY = isTouch ? 0 : pointerY * 0.3;
+
+      camera.position.x += (bankX + offsetX - camera.position.x) * 0.08;
+      camera.position.y += (baseY - offsetY - camera.position.y) * 0.08;
+      camera.position.z = baseZ;
+
+      const lookY = 14 * (1 - pDescend) + 2.0 * pDescend;
+      camera.lookAt(bankX * 0.35, lookY, baseZ - 20);
+
+      // Opening Signature (visible only before crossing behind camera)
+      const sigVisibleFade = smoothstep(36.6, 38.4, baseZ);
+      sigMat.opacity = 0.96 * sigVisibleFade;
+      sigMesh.visible = baseZ > 36.4;
+      sigMesh.rotation.y = isTouch ? 0 : pointerX * 0.06;
+      sigMesh.rotation.x = isTouch ? 0 : -pointerY * 0.04;
+
+      const echoFade = smoothstep(34.2, 35.9, baseZ);
+      echoMat.opacity = 0.24 * echoFade;
+      echoMesh.visible = baseZ > 34.0;
+      echoMesh.rotation.copy(sigMesh.rotation);
+
+      // AI Universe local chapter rotations
+      universe.neuralGroup.rotation.y = currentAbout * 0.35;
+      universe.manifoldGroup.rotation.z = currentWork * 0.18;
+      universe.modelLayersGroup.children.forEach((layer, idx) => {
+        layer.rotation.z = currentCreds * 0.24 * (idx % 2 === 0 ? 1 : -1);
       });
 
-      renderer.render(scene, camera);
+      fog.density = 0.02 + currentWork * 0.004;
+      universe.stars.rotation.y = (currentIntro + currentCorridor) * 0.05;
 
-      if (!prefersReducedMotion) {
-        rafId = requestAnimationFrame(renderFrame);
-      }
+      renderer.render(scene, camera);
+      rafId = requestAnimationFrame(renderFrame);
     };
 
     if (prefersReducedMotion) {
-      renderFrame(0);
+      renderFrame();
     } else {
       rafId = requestAnimationFrame(renderFrame);
     }
@@ -187,11 +212,11 @@ export const SpatialAtmosphere: React.FC = () => {
       if (!isTouch && !prefersReducedMotion) {
         window.removeEventListener('pointermove', handlePointerMove);
       }
-      planeGeo.dispose();
-      terrainMat.dispose();
-      moteGeo.dispose();
-      moteMat.dispose();
-      ringDisposables.forEach((d) => d.dispose());
+      sigGeo.dispose();
+      sigMat.dispose();
+      echoMat.dispose();
+      sigTexture.dispose();
+      universe.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
