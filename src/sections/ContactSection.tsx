@@ -31,7 +31,7 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <ScrollScene id="contact" className="py-16 sm:py-20 md:py-24 px-[6vw]">
+    <ScrollScene id="contact" className="pt-16 sm:pt-20 md:pt-24 pb-10 sm:pb-12 md:pb-14 px-[6vw]">
       <div className="max-w-[1180px] mx-auto">
         <div className="flex items-center justify-between pb-4 mb-10 md:mb-12 border-b border-[#242321]">
           <span className="index-label text-[#ff4b25]">05 / 05 — Contact</span>
@@ -82,7 +82,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Controlled transition back to the opening hero scene (01 / 05) */}
-          <div className="mt-12 pt-6 border-t border-[#242321]/70 flex justify-center">
+          <div className="mt-10 pt-5 border-t border-[#242321]/70 flex justify-center">
             <a
               href="#intro"
               onClick={handleReturnToHero}

@@ -69,9 +69,6 @@ export const AboutSection: React.FC = () => {
               <p className="text-sm text-[#96918a] leading-[1.65]">
                 Computer Science undergraduate exploring software architecture, practical web systems, and retrieval-augmented AI applications.
               </p>
-              <p className="text-xs text-[#7c7770] mt-3 leading-relaxed">
-                {personalData.aboutNote}
-              </p>
             </div>
           </div>
         </div>

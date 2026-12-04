@@ -10,8 +10,6 @@ export interface ScrollTimelineState {
   intro: number;
   /** 0 -> 1 continuously across About -> Work -> Credentials -> Contact */
   corridor: number;
-  /** 0 -> 1 across #return-portal */
-  closing: number;
   /** Individual chapter progresses (0 -> 1) for local 3D structure rotation */
   about: number;
   work: number;
@@ -24,7 +22,7 @@ export interface ScrollTimelineState {
  */
 export function computeScrollTimeline(prefersReducedMotion: boolean): ScrollTimelineState {
   if (prefersReducedMotion || typeof window === 'undefined') {
-    return { intro: 1, corridor: 0, closing: 0, about: 0, work: 0, credentials: 0 };
+    return { intro: 1, corridor: 0, about: 0, work: 0, credentials: 0 };
   }
 
   const scrollY = window.scrollY;
@@ -35,19 +33,12 @@ export function computeScrollTimeline(prefersReducedMotion: boolean): ScrollTime
   const aboutEl = document.getElementById('about');
   const workEl = document.getElementById('work');
   const credsEl = document.getElementById('credentials');
-  const returnEl = document.getElementById('return-portal');
 
   const introSpan = introEl ? Math.max(1, introEl.offsetHeight - vh) : Math.max(1, vh * 2);
   const intro = clamp01(scrollY / introSpan);
 
-  const returnStart = returnEl
-    ? Math.max(introSpan + 1, returnEl.offsetTop - vh * 0.15)
-    : maxScroll;
-  const corridorSpan = Math.max(1, returnStart - introSpan);
+  const corridorSpan = Math.max(1, maxScroll - introSpan);
   const corridor = scrollY <= introSpan ? 0 : clamp01((scrollY - introSpan) / corridorSpan);
-
-  const closingSpan = Math.max(1, maxScroll - returnStart);
-  const closing = returnEl && scrollY > returnStart ? clamp01((scrollY - returnStart) / closingSpan) : 0;
 
   const localProgress = (el: HTMLElement | null) => {
     if (!el) return 0;
@@ -57,7 +48,6 @@ export function computeScrollTimeline(prefersReducedMotion: boolean): ScrollTime
   return {
     intro,
     corridor,
-    closing,
     about: localProgress(aboutEl),
     work: localProgress(workEl),
     credentials: localProgress(credsEl),
